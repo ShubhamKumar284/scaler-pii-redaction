@@ -1,0 +1,4 @@
+python-docx==1.2.0
+spacy>=3.8.2
+faker==33.1.0
+pytest==8.3.4

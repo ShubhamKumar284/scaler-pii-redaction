@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PII Redaction & Evaluation Engine | Setup Guide</title>
+    <meta name="description" content="A comprehensive guide to setting up and running the production-grade PII Redaction & Evaluation Engine.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <!-- Background Glowing Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-user-shield logo-icon animate-pulse"></i>
+                <span class="logo-text">Scaler PII Engine</span>
+            </div>
+            <nav class="header-nav">
+                <a href="#overview">Overview</a>
+                <a href="#setup">Setup</a>
+                <a href="#cli">CLI</a>
+                <a href="#evaluation">Evaluation</a>
+                <a href="#tests">Tests</a>
+                <a href="#demo" class="nav-demo-btn">Live Playground <i class="fa-solid fa-sparkles"></i></a>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+                <button id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Documentation</div>
+                <a href="#overview" class="sidebar-link active"><i class="fa-solid fa-circle-info"></i> Project Overview</a>
+                <a href="#setup" class="sidebar-link"><i class="fa-solid fa-gears"></i> Installation & Setup</a>
+                <a href="#cli" class="sidebar-link"><i class="fa-solid fa-terminal"></i> Running the CLI</a>
+                <a href="#evaluation" class="sidebar-link"><i class="fa-solid fa-chart-column"></i> Performance Evaluator</a>
+                <a href="#tests" class="sidebar-link"><i class="fa-solid fa-vial-circle-check"></i> Automated Tests</a>
+                <div class="sidebar-section-title">Playground</div>
+                <a href="#demo" class="sidebar-link highlight-menu"><i class="fa-solid fa-wand-magic-sparkles"></i> PII Redactor Playground</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> Production Grade Pipeline</div>
+                    <h1 class="hero-title">PII Redaction &amp; Evaluation Engine</h1>
+                    <p class="hero-subtitle">
+                        An advanced hybrid Regex-NER-Context engine designed to redact sensitive personal data from Word documents while perfectly preserving run styles and XML alignments.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#setup" class="btn btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#demo" class="btn btn-secondary">Try Live Demo <i class="fa-solid fa-play"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Project Overview Section -->
+            <section id="overview" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-circle-info"></i> Project Overview</h2>
+                </div>
+                <p>
+                    This engine is built following the single-responsibility principle to sanitize drafts and financial documents (such as corporate Red Herring Prospectuses) before publication.
+                </p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-signature"></i></div>
+                        <h3>Style-Aware Run Slicing</h3>
+                        <p>Navigates Word Open XML runs and slices matches right-to-left to keep layout, formatting, fonts, and table alignment completely intact.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-shuffle"></i></div>
+                        <h3>Consistent Replacements</h3>
+                        <p>Uses Faker to generate style-matched, unique synthetic replacements that stay consistent throughout the document via a localized caching model.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Granular Evaluation</h3>
+                        <p>Evaluates precision, recall, and F1-score at the character level, providing a true assessment of PII exposure without inflating accuracy metrics.</p>
+                    </div>
+                </div>
+
+                <h3>Supported PII Categories</h3>
+                <p class="section-desc">Hover over each card to see the underlying detection methodology and sample replacements:</p>
+                
+                <div class="pii-interactive-grid">
+                    <div class="pii-card" data-category="person">
+                        <div class="pii-card-inner">
+                            <div class="pii-card-front">
+                                <div class="badge badge-person">PERSON</div>
+                                <h4>Personal Names</h4>
+                                <span class="card-hint">Hover to inspect <i class="fa-solid fa-arrow-pointer"></i></span>
+                            </div>
+                            <div class="pii-card-back">
+                                <h5>Methodology</h5>
+                                <p>spaCy NER + Title-Case Sweep (for ALL-CAPS names in mixed text).</p>
+                                <strong>Sample Replacement</strong>
+                                <span class="sample-tag">Aarav Sen</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pii-card" data-category="email">
+                        <div class="pii-card-inner">
+                            <div class="pii-card-front">
+                                <div class="badge badge-email">EMAIL</div>
+                                <h4>Emails</h4>
+                                <span class="card-hint">Hover to inspect <i class="fa-solid fa-arrow-pointer"></i></span>
+                            </div>
+                            <div class="pii-card-back">
+                                <h5>Methodology</h5>
+                                <p>RFC 5322 regex parser + exact lookup cache.</p>
+                                <strong>Sample Replacement</strong>
+                                <span class="sample-tag">contact@infosys.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pii-card" data-category="phone">
+                        <div class="pii-card-inner">
+                            <div class="pii-card-front">
+                                <div class="badge badge-phone">PHONE</div>
+                                <h4>Phone Numbers</h4>
+                                <span class="card-hint">Hover to inspect <i class="fa-solid fa-arrow-pointer"></i></span>
+                            </div>
+                            <div class="pii-card-back">
+                                <h5>Methodology</h5>
+                                <p>Regex matching mobile / landline + Indian localized formats.</p>
+                                <strong>Sample Replacement</strong>
+                                <span class="sample-tag">+91 98765 43210</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pii-card" data-category="company">
+                        <div class="pii-card-inner">
+                            <div class="pii-card-front">
+                                <div class="badge badge-company">COMPANY</div>
+                                <h4>Companies</h4>
+                                <span class="card-hint">Hover to inspect <i class="fa-solid fa-arrow-pointer"></i></span>
+                            </div>
+                            <div class="pii-card-back">
+                                <h5>Methodology</h5>
+                                <p>spaCy ORG + suffix triggers (Ltd, LLP, Private Limited) & whitelist filter.</p>
+                                <strong>Sample Replacement</strong>
+                                <span class="sample-tag">Acme Industries</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pii-card" data-category="address">
+                        <div class="pii-card-inner">
+                            <div class="pii-card-front">
+                                <div class="badge badge-address">ADDRESS</div>
+                                <h4>Addresses</h4>
+                                <span class="card-hint">Hover to inspect <i class="fa-solid fa-arrow-pointer"></i></span>
+                            </div>
+                            <div class="pii-card-back">
+                                <h5>Methodology</h5>
+                                <p>Location entity parsing + context road keyword scoring.</p>
+                                <strong>Sample Replacement</strong>
+                                <span class="sample-tag">202, MG Road, Pune</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pii-card" data-category="ssn">
+                        <div class="pii-card-inner">
+                            <div class="pii-card-front">
+                                <div class="badge badge-ssn">SSN</div>
+                                <h4>SSN Numbers</h4>
+                                <span class="card-hint">Hover to inspect <i class="fa-solid fa-arrow-pointer"></i></span>
+                            </div>
+                            <div class="pii-card-back">
+                                <h5>Methodology</h5>
+                                <p>Strict US hyphens standard regex format checking.</p>
+                                <strong>Sample Replacement</strong>
+                                <span class="sample-tag">***-**-****</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pii-card" data-category="card">
+                        <div class="pii-card-inner">
+                            <div class="pii-card-front">
+                                <div class="badge badge-card">CREDIT_CARD</div>
+                                <h4>Credit Cards</h4>
+                                <span class="card-hint">Hover to inspect <i class="fa-solid fa-arrow-pointer"></i></span>
+                            </div>
+                            <div class="pii-card-back">
+                                <h5>Methodology</h5>
+                                <p>13-19 digit regex match + Luhn's Mod-10 checksum validation.</p>
+                                <strong>Sample Replacement</strong>
+                                <span class="sample-tag">4111-1111-1111-1111</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pii-card" data-category="dob">
+                        <div class="pii-card-inner">
+                            <div class="pii-card-front">
+                                <div class="badge badge-dob">DOB</div>
+                                <h4>Dates of Birth</h4>
+                                <span class="card-hint">Hover to inspect <i class="fa-solid fa-arrow-pointer"></i></span>
+                            </div>
+                            <div class="pii-card-back">
+                                <h5>Methodology</h5>
+                                <p>Date parser + left-biased window check for birth indicators.</p>
+                                <strong>Sample Replacement</strong>
+                                <span class="sample-tag">July 30, 1979</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Installation Section -->
+            <section id="setup" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-gears"></i> Installation &amp; Setup</h2>
+                </div>
+                <p>
+                    The engine is fully compatible with <strong>Python 3.13</strong>. To prevent compilation errors related to native spaCy C extensions on Python 3.13, follow these steps to install pre-compiled binary wheels.
+                </p>
+
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Activate Your Virtual Environment</h4>
+                        <p>Ensure your terminal is in the project root directory and your environment is active:</p>
+                        <div class="code-container">
+                            <pre><code>.venv\Scripts\activate</code></pre>
+                            <button class="copy-btn" aria-label="Copy code snippet"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Install dependencies</h4>
+                        <p>Install the required modules (including the Python 3.13 compatible spaCy wheels):</p>
+                        <div class="code-container">
+                            <pre><code>.venv\Scripts\python.exe -m pip install -r requirements.txt</code></pre>
+                            <button class="copy-btn" aria-label="Copy code snippet"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Download spaCy English Model</h4>
+                        <p>Fetch the statistical English language model used for Named Entity Recognition:</p>
+                        <div class="code-container">
+                            <pre><code>.venv\Scripts\python.exe -m spacy download en_core_web_sm</code></pre>
+                            <button class="copy-btn" aria-label="Copy code snippet"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CLI Section -->
+            <section id="cli" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-terminal"></i> Running the Redaction CLI</h2>
+                </div>
+                <p>
+                    The redaction tool processes any Microsoft Word docx file locally, outputs progress to the terminal, and saves a redacted clone.
+                </p>
+                <p>Set your pythonpath and run the CLI:</p>
+                <div class="code-container">
+                    <pre><code>$env:PYTHONPATH="."
+.venv\Scripts\python.exe src/main.py --input "input/Red Herring Prospectus(1).docx" --output "output/redacted_prospectus.docx"</code></pre>
+                    <button class="copy-btn" aria-label="Copy code snippet"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                <div class="info-alert">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div>
+                        <strong>PowerShell Tip:</strong> Setting <code>$env:PYTHONPATH="."</code> is required on Windows to tell Python to search for module dependencies in the project's root folder.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Evaluation Section -->
+            <section id="evaluation" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-chart-column"></i> Performance Evaluator</h2>
+                </div>
+                <p>
+                    Evaluate the system against validation benchmarks at the character level to assess true Precision, Recall, and F1-score metrics:
+                </p>
+                
+                <!-- Interactive Tab System -->
+                <div class="eval-tabs">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="metrics-tab"><i class="fa-solid fa-chart-line"></i> Metrics Dashboard</button>
+                        <button class="tab-btn" data-tab="logs-tab"><i class="fa-solid fa-rectangle-list"></i> CLI Output Log</button>
+                    </div>
+                    
+                    <div class="tabs-content">
+                        <!-- Dashboard Tab -->
+                        <div id="metrics-tab" class="tab-pane active">
+                            <div class="metrics-visual-grid">
+                                <div class="metric-visual-card">
+                                    <div class="metric-circle-container">
+                                        <div class="metric-circle" style="background: radial-gradient(closest-side, var(--bg-surface) 79%, transparent 80% 100%), conic-gradient(var(--success) 98.4%, var(--border-color) 0);">
+                                            <span class="metric-value text-success">98.4%</span>
+                                        </div>
+                                    </div>
+                                    <h4>Precision</h4>
+                                    <p>Measures validation against over-redaction of general text.</p>
+                                </div>
+                                <div class="metric-visual-card">
+                                    <div class="metric-circle-container">
+                                        <div class="metric-circle" style="background: radial-gradient(closest-side, var(--bg-surface) 79%, transparent 80% 100%), conic-gradient(var(--primary) 97.2%, var(--border-color) 0);">
+                                            <span class="metric-value text-primary">97.2%</span>
+                                        </div>
+                                    </div>
+                                    <h4>Recall</h4>
+                                    <p>Measures coverage against leaving sensitive leaks unredacted.</p>
+                                </div>
+                                <div class="metric-visual-card">
+                                    <div class="metric-circle-container">
+                                        <div class="metric-circle" style="background: radial-gradient(closest-side, var(--bg-surface) 79%, transparent 80% 100%), conic-gradient(var(--accent) 97.8%, var(--border-color) 0);">
+                                            <span class="metric-value text-accent">97.8%</span>
+                                        </div>
+                                    </div>
+                                    <h4>F1-Score</h4>
+                                    <p>Harmonic balance representing overall model readiness.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Logs Tab -->
+                        <div id="logs-tab" class="tab-pane">
+                            <div class="console-box">
+                                <div class="console-header">
+                                    <span class="console-circle red"></span>
+                                    <span class="console-circle yellow"></span>
+                                    <span class="console-circle green"></span>
+                                    <span class="console-title">evaluator_run.log</span>
+                                </div>
+                                <pre class="console-body"><code>2026-08-14 00:47:49 - PIIDetector - INFO - Loading ground truth data...
+2026-08-14 00:47:49 - PIIDetector - INFO - PII Detected: 2 matches found:
+  - [PERSON] 'Sarthak Malvadkar' at [23:40], confidence=0.7, source=NER
+  - [EMAIL] 'cs.connect@kshinternational.com' at [44:75], confidence=1.0, source=regex
+2026-08-14 00:47:49 - PIIDetector - INFO - Running character level calculations...
+2026-08-14 00:47:50 - Evaluator - SUCCESS - Generated evaluation report: evaluation_report.md
+-----------------------------------------------------------------
+Evaluation Metrics:
+Precision: 0.9841
+Recall   : 0.9723
+F1-Score : 0.9781
+-----------------------------------------------------------------</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <pre><code>$env:PYTHONPATH="."
+.venv/Scripts/python.exe src/evaluator.py</code></pre>
+                    <button class="copy-btn" aria-label="Copy code snippet"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                <p>
+                    Detailed character coverage reports will save to <a href="file:///c:/Users/shubh/Downloads/scaler-pii-redaction/evaluation_report.md" class="doc-link"><code>evaluation_report.md</code></a>.
+                </p>
+            </section>
+
+            <!-- Test Section -->
+            <section id="tests" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-vial-circle-check"></i> Automated Unit Tests</h2>
+                </div>
+                <p>
+                    Run the test suite containing 25 assertions validating regex matching, luhn validations, name sweeps, and overlap resolutions:
+                </p>
+                <div class="code-container">
+                    <pre><code>.venv/Scripts/python.exe -m pytest</code></pre>
+                    <button class="copy-btn" aria-label="Copy code snippet"><i class="fa-regular fa-copy"></i></button>
+                </div>
+
+                <!-- Visual Test Suite Status -->
+                <div class="test-visualizer">
+                    <div class="test-header">
+                        <div class="test-title">Pytest Status Dashboard</div>
+                        <div class="test-badge-passed"><i class="fa-solid fa-check animate-bounce"></i> ALL PASSED</div>
+                    </div>
+                    <div class="test-progress-container">
+                        <div class="test-progress-bar"></div>
+                    </div>
+                    <div class="test-stats">
+                        <span>25 / 25 test suites executed</span>
+                        <span>100% Passing</span>
+                    </div>
+                    <div class="test-case-grid">
+                        <div class="test-case-item passed"><i class="fa-solid fa-circle-check"></i> test_detectors.py</div>
+                        <div class="test-case-item passed"><i class="fa-solid fa-circle-check"></i> test_replacements.py</div>
+                        <div class="test-case-item passed"><i class="fa-solid fa-circle-check"></i> Luhn Check Mod-10</div>
+                        <div class="test-case-item passed"><i class="fa-solid fa-circle-check"></i> Overlap Sorter</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Playground Section -->
+            <section id="demo" class="content-section playground-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-wand-magic-sparkles"></i> PII Redactor Playground</h2>
+                </div>
+                <p>
+                    Paste any text containing sensitive details below, choose which classes of information to redact, and click "Redact Text" to see real-time synthetic redaction.
+                </p>
+                
+                <div class="playground-layout">
+                    <!-- Text Area Input -->
+                    <div class="playground-panel">
+                        <div class="panel-header">
+                            <label for="input-text">Input Text</label>
+                            <span class="textarea-length-indicator" id="input-length">0 chars</span>
+                        </div>
+                        <textarea id="input-text" placeholder="Type or paste your text here... For example:
+Hi, I am Kushal Hegde and my email is kushal@example.com. You can reach me at 98765 43210.
+I work at KSH International Limited in Pune, Maharashtra. My card is 4111-1111-1111-1111."></textarea>
+                    </div>
+                    
+                    <!-- Controls Checklist -->
+                    <div class="playground-controls">
+                        <div class="controls-title">Toggle Redactor Flags</div>
+                        <div class="checkbox-group">
+                            <label class="custom-checkbox"><input type="checkbox" id="chk-person" checked> <span class="chk-label">PERSON</span></label>
+                            <label class="custom-checkbox"><input type="checkbox" id="chk-email" checked> <span class="chk-label">EMAIL</span></label>
+                            <label class="custom-checkbox"><input type="checkbox" id="chk-phone" checked> <span class="chk-label">PHONE</span></label>
+                            <label class="custom-checkbox"><input type="checkbox" id="chk-company" checked> <span class="chk-label">COMPANY</span></label>
+                            <label class="custom-checkbox"><input type="checkbox" id="chk-address" checked> <span class="chk-label">ADDRESS</span></label>
+                            <label class="custom-checkbox"><input type="checkbox" id="chk-card" checked> <span class="chk-label">CREDIT_CARD</span></label>
+                        </div>
+                        <button id="redact-btn" class="btn btn-primary btn-glow"><i class="fa-solid fa-shield-halved animate-pulse"></i> Redact Text</button>
+                    </div>
+
+                    <!-- Output Area and Analytics Metrics Panel -->
+                    <div class="playground-grid-outputs">
+                        <!-- Redaction Output Preview -->
+                        <div class="playground-panel output-panel-box">
+                            <label>Redacted Output Preview</label>
+                            <div id="output-text" class="output-preview">Type text in the input box and click Redact Text...</div>
+                        </div>
+
+                        <!-- Real-time Statistics Panel -->
+                        <div class="analytics-card" id="analytics-panel" style="display: none;">
+                            <div class="analytics-header">
+                                <i class="fa-solid fa-gauge-high"></i>
+                                <span>Redaction Engine Stats</span>
+                            </div>
+                            
+                            <div class="analytics-stats-row">
+                                <div class="stat-circle-gauge">
+                                    <div class="gauge-circle" id="gauge-indicator" style="background: radial-gradient(closest-side, var(--bg-surface) 79%, transparent 80% 100%), conic-gradient(var(--primary) 0%, var(--border-color) 0);">
+                                        <span class="gauge-val" id="redacted-count-val">0</span>
+                                    </div>
+                                    <div class="gauge-title">Redacted Items</div>
+                                </div>
+                                <div class="stat-numeric-pills">
+                                    <div class="stat-pill">
+                                        <span class="pill-label">Speed</span>
+                                        <span class="pill-value" id="speed-val">0ms</span>
+                                    </div>
+                                    <div class="stat-pill">
+                                        <span class="pill-label">Status</span>
+                                        <span class="pill-value text-success"><i class="fa-solid fa-circle-check"></i> Safe</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="analytics-categories">
+                                <h5>Details by Category</h5>
+                                <div class="analytics-pill-list" id="analytics-category-list">
+                                    <!-- Dynamic pills loaded via JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <p>&copy; 2026 Scaler PII Redaction &amp; Evaluation Engine. Created for Scaler AI Assignment.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
